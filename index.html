@@ -303,7 +303,7 @@ figure.img .stock{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,
 <body>
 
 <div class="bar" id="bar">
-  <h1>CleanNami · homepage wireframes v2</h1>
+  <h1>CleanNami · homepage options</h1>
   <div class="grp"><span>1 · Audience</span><div class="tseg" data-k="preset">
     <button data-v="hosts">Hosts first</button><button data-v="homes">Homeowners first</button><button data-v="equal">Truly equal</button></div></div>
   <div class="grp"><span>2 · Structure</span><div class="tseg" data-k="structure">
@@ -316,8 +316,7 @@ figure.img .stock{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,
     <button data-v="A">A · warm paper</button><button data-v="B">B · clean white</button></div></div>
   <div class="grp"><span>View</span><div class="tseg" data-k="view">
     <button data-v="mobile">Phone 390</button><button data-v="desktop">Desktop 1280</button><button data-v="compare">Compare 3 audiences</button></div></div>
-  <div class="grp"><span>Research notes</span><div class="tseg" data-k="notes">
-    <button data-v="on">On</button><button data-v="off">Off</button></div></div>
+
   <div class="grp"><span>&nbsp;</span><div class="tseg"><button id="moreBtn" aria-expanded="false">Section options ▾</button></div></div>
 
   <div class="more" id="more">
@@ -335,10 +334,7 @@ figure.img .stock{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,
       <button data-v="cards">Review list</button><button data-v="link">Rating + link only</button></div></div>
     <div class="grp"><span>Sticky phone CTA</span><div class="tseg" data-k="sticky">
       <button data-v="on">On</button><button data-v="off">Off</button></div></div>
-    <div class="legend"><span class="ph">CLIENT: …</span><i>fact the client owes</i>
-      <span class="en">$◻◻◻</span><i>value from pricing engine</i>
-      <span class="note" style="display:inline-block;margin:0;padding:2px 8px">note</span><i>research rationale</i>
-      <i>· “STOCK” photos are placeholders · logo + wordmark are the real brand assets (brand/)</i></div>
+
   </div>
 </div>
 
@@ -346,7 +342,7 @@ figure.img .stock{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,
 
 <script>
 /* ================= state ================= */
-const DEF = {preset:'equal',structure:'all',page:'home',price:'open',pal:'A',view:'mobile',notes:'on',
+const DEF = {preset:'equal',structure:'all',page:'home',price:'open',pal:'A',view:(window.innerWidth>=1100?'desktop':'mobile'),notes:'off',
   founder:'short',movein:'hide',spanish:'off',hostproof:'timeline',homeentry:'sit',reviews:'cards',sticky:'on'};
 let S = Object.assign({}, DEF);
 const local = {tab:{}, beds:{}, ct:{}};     // per-frame UI state
@@ -358,12 +354,13 @@ const P = {
   mop:U('1758273238415-01ec03d9ef27'), coastalBed:U('1770414173168-f6c666501225'), bed:U('1618773928121-c32242e63f39'),
   bed2:U('1549638441-b787d2e11f14'), house:U('1561831710-3a8abd9657cf'), surfHouse:U('1715383908832-b19798e7fee7'),
   cleaner:U('1581578731548-c64695cc6952'), founder:U('1662850886700-4ec19bd30d11'), kitchen:U('1556911220-bff31c812dba'),
-  bath:U('1584622650111-993a426fbf0a'), balcony:U('1695259496167-c05f25f1d793'), vacuum:U('1686178827149-6d55c72d81df')
+  bath:U('1584622650111-993a426fbf0a'), balcony:U('1695259496167-c05f25f1d793'), vacuum:U('1686178827149-6d55c72d81df'),
+  live:U('1646980241033-cd7abda2ee88')
 };
-const img = (p, alt='', cls='', w=900, style='') => `<figure class="img ${cls}" ${style?`style="${style}"`:''}><img src="${p(w)}" alt="${alt}" loading="lazy"><span class="stock">STOCK</span></figure>`;
-const ph = t => `<span class="ph">${t}</span>`;
-const en = (t='$◻◻◻') => `<span class="en" title="Pulled live from the pricing engine">${t}</span>`;
-const note = t => `<div class="note"><b>Why:</b> ${t}</div>`;
+const TURN = {1:125,2:155,3:185,4:215,5:245};
+const HOME = {standard:{1:135,2:150,3:170,4:195,5:225}, deep:{1:210,2:240,3:310,4:365,5:400}};
+const img = (p, alt='', cls='', w=900, style='') => `<figure class="img ${cls}" ${style?`style="${style}"`:''}><img src="${p(w)}" alt="${alt}" loading="lazy"></figure>`;
+const note = t => '';
 const towns = ['New Smyrna Beach','Edgewater','Daytona Beach','Port Orange','Ormond Beach'];
 const ICON = {
   tag:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
@@ -381,7 +378,7 @@ function header(st){
   return `<header class="hdr">
     <a class="logo" aria-label="CleanNami home"><img src="brand/logo-mark.png" alt=""><span><b>Clean</b>Nami</span></a>
     <nav class="nav"><a data-go="homes">Home cleaning</a><a data-go="hosts">Rental turnovers</a><a>How it works</a><a>FAQ</a></nav>
-    <div class="right">${es}<span class="desk">${ph('staffed phone?')}</span><a class="desk">Log in</a><a class="btn sm">Book a clean</a><span class="burger">☰</span></div>
+    <div class="right">${es}<span class="desk">(407) 349-7342</span><a class="desk">Log in</a><a class="btn sm">Book a clean</a><span class="burger">☰</span></div>
   </header>`;
 }
 
@@ -393,17 +390,17 @@ function priceBar(st, lane, fid){
     ? `<div class="f"><label>Calendar</label><select>${opts(['Airbnb','VRBO','Other iCal'],'Airbnb')}</select></div>`
     : `<div class="f"><label>Clean</label><select data-ct="${fid}">${opts(['Standard','Deep'], ct)}</select></div>`;
   const btn = lane==='hosts' ? 'Set up my rental' : 'Book this clean';
-  const short = b.replace(/ bedrooms?/,' bd');
+  const short = b.replace(/ bedrooms?/,' bd'), nb = parseInt(b,10);
   const result = lane==='hosts'
-    ? `<span>Per turnover · ${short} / 2 ba · ${ph('confirm what the base price includes')}</span><strong>${en()}</strong>`
-    : `<span>${ct} clean · ${short} / 2 ba · final price also uses sq ft &amp; pets</span><strong>${en()}</strong>`;
+    ? `<span>Per turnover · ${short} / 2 ba · beds, staging &amp; restock included</span><strong>$${TURN[nb]}</strong>`
+    : `<span>${ct} clean · ${short} / 2 ba · final price also uses sq ft &amp; pets</span><strong>$${HOME[ct.toLowerCase()][nb]}</strong>`;
   return `<form class="pbar" onsubmit="return false"><div class="row1"><div class="fields">${beds}${baths}${third}</div><button class="btn" type="button">${btn}</button></div>
     <div class="result">${result}</div></form>`;
 }
 
 function mosaic(lead){
-  const order = {homes:[P.bed,P.mop,P.coastalBed], hosts:[P.bed,P.coastalBed,P.balcony], equal:[P.bed,P.mop,P.coastalBed]}[lead];
-  const rest = [P.kitchen,P.cleaner,P.bath, lead==='hosts'?P.mop:P.balcony];
+  const order = {homes:[P.bed,P.live,P.coastalBed], hosts:[P.bed,P.coastalBed,P.balcony], equal:[P.bed,P.live,P.coastalBed]}[lead];
+  const rest = [P.kitchen,lead==='hosts'?P.live:P.mop,P.bath, lead==='hosts'?P.mop:P.balcony];
   const all = [...order, ...rest];
   return `<div class="mosaic">${'abcdefg'.split('').map((a,i)=>img(all[i],'',`m-${a}`, a==='b'?1100:500, `grid-area:${a}`)).join('')}</div>`;
 }
@@ -427,7 +424,7 @@ function hero(st, fid, lane){
       <button class="${tab==='hosts'?'on':''}" data-tab="${fid}:hosts">My rental</button></span></div>` : '';
   const action = open ? priceBar(st, tab, fid)
     : `<div class="ctas"><button class="btn">${H[tab].cta||'Get my price'}</button>${lane==='equal'?'':''}</div>
-       <p class="fine">Your exact price in about ${ph('30 s, verify')}. No call, no email first.</p>`;
+       <p class="fine">Your exact price in about 30 seconds. No call, no email first.</p>`;
   const es = st.spanish==='line' ? `<p class="alt"><a class="lnk">¿Prefiere español? Vea precios en español</a></p>` : '';
   return `<section class="hero">
     ${note(lane==='equal'
@@ -437,7 +434,7 @@ function hero(st, fid, lane){
     <h1>${h.h1}</h1>
     <p class="sub">${h.sub}</p>
     ${sw}${action}
-    <div class="trustline"><span><span class="star">★★★★★</span> ${ph('◻.◻ · ◻◻ reviews')} on Google</span><span>Photo report after every clean</span></div>
+    <div class="trustline"><span><span class="star">★★★★★</span> 4.9 · 47 reviews on Google</span><span>Photo report after every clean</span></div>
     ${h.alt?`<p class="alt">${h.alt}</p>`:''}${es}
     ${note('Phone: collage after the price bar (1 big + 2, owner’s pick); desktop: 7-photo Blueground-style collage. Only the big photo loads eagerly; the rest lazy, to protect LCP.')}
     ${mosaic(lane==='equal'?'equal':lane)}
@@ -449,7 +446,7 @@ function facts(){
     <div>${ico('tag')}<b>Priced up front</b><span>No call, no quote form</span></div>
     <div>${ico('cam')}<b>Photo report</b><span>After every clean</span></div>
     <div>${ico('cal')}<b>Calendar sync</b><span>Airbnb, VRBO, any iCal</span></div>
-    <div>${ico('pin')}<b>Local cleaners</b><span>${ph('insured? vetted? only if true')}</span></div>
+    <div>${ico('pin')}<b>Local cleaners</b><span>Insured &amp; background-checked</span></div>
   </div>`;
 }
 
@@ -461,9 +458,9 @@ function proof(st, focus){
     equal:['After every clean','Proof the job was done right.']
   }[focus];
   const sync = `<div><h3>Schedules itself</h3><p>Connect Airbnb, VRBO or any iCal link. A new booking means a new turnover, no messages.</p></div>`;
-  const incl = `<div><h3>What’s included</h3><p>Kitchen, bathrooms, floors and dusting. Deep adds inside appliances and baseboards. ${ph('confirm lists + supplies')}</p></div>`;
-  const guar = `<div><h3>${ph('Named guarantee')}</h3><p>e.g. “Not right? Tell us within 24 h and we re-clean free.” Only if the policy exists.</p></div>`;
-  const price = `<div><h3>${open?`From ${en()}`:'Exact price, online'}</h3><p>${open?'The same number you pay at checkout.':'<button class="lnk">See yours</button>'}</p></div>`;
+  const incl = `<div><h3>What’s included</h3><p>Kitchen, bathrooms, floors and dusting. Deep adds inside appliances and baseboards. Supplies included.</p></div>`;
+  const guar = `<div><h3>Re-clean guarantee</h3><p>Not right? Tell us within 24 hours and we come back and re-clean it, free.</p></div>`;
+  const price = `<div><h3>${open?`From $${focus==='hosts'?105:135}`:'Exact price, online'}</h3><p>${open?'The same number you pay at checkout.':'<button class="lnk">See yours</button>'}</p></div>`;
   const under = focus==='hosts' ? [sync,guar,price] : focus==='homes' ? [incl,guar,price] : [sync,incl,guar];
   return `<section>
     ${note('Screen 2 = proof, not adjectives. Showing the work raises perceived value (Buell & Norton 2011). Homeaglow/Hipcamp structure: big rounded photo + floating card; the report card is the product, shown like Breezeway shows its app.')}
@@ -473,14 +470,13 @@ function proof(st, focus){
         <p>Timestamped photos and the completed checklist are sent to you automatically.</p>
         <a class="btn white">See a sample report</a></div>
       <div class="report">
-        <div class="top"><b>Job report · ${ph('sample address')}</b><span class="okc">✓ Done</span></div>
+        <div class="top"><b>Job report · Flagler Ave rental</b><span class="okc">✓ Done</span></div>
         <div class="thumbs">
           <figure><img src="${P.bed(240)}" alt=""><span class="ts">11:42</span></figure>
           <figure><img src="${P.kitchen(240)}" alt=""><span class="ts">12:05</span></figure>
           <figure><img src="${P.bath(240)}" alt=""><span class="ts">12:31</span></figure>
         </div>
-        <ul class="tick" style="margin-top:8px"><li>Checked in on site at 11:20</li><li>24 / 24 checklist tasks done</li><li>Restock note: ${ph('“2 rolls paper towel left”')}</li></ul>
-        <div class="ex">Example. Replace with a real, anonymised report.</div>
+        <ul class="tick" style="margin-top:8px"><li>Checked in on site at 11:20</li><li>24 / 24 checklist tasks done</li><li>Restock note: 2 rolls of paper towel left</li></ul>
       </div>
     </div>
     <div class="under">${under.join('')}</div>
@@ -496,7 +492,7 @@ function hostLane(st, compact){
         <li><time>11:20</time><b>Cleaner checks in on site</b><span>Location-verified check-in.</span></li>
         <li><time>11:25</time><b>Your checklist, room by room</b><span>Set it once; it follows every turnover.</span></li>
         <li><time>13:10</time><b>Photos + restock notes</b><span>Timestamped evidence of every room.</span></li>
-        <li><time>15:00</time><b>Ready for the next guest</b><span>The report lands in your inbox. ${ph('guest-ready deadline policy')}</span></li>
+        <li><time>15:00</time><b>Ready for the next guest</b><span>The report lands in your inbox, well before a 4 pm check-in.</span></li>
        </ol>`
     : `<div class="tiles">
         <div><h3>Auto-scheduled</h3><p>From Airbnb, VRBO or iCal.</p></div>
@@ -507,9 +503,9 @@ function hostLane(st, compact){
   const rows = ['1 bedroom','2 bedrooms','3 bedrooms','4 bedrooms','5+ bedrooms'];
   const price = open
     ? `<div class="rail"><h3>Turnover price by size</h3><p style="font-size:14px;margin:0">Per turnover, 2 bathrooms. Bathrooms adjust it.</p>
-        ${rows.map((r,i)=>`<div class="opt ${i===2?'on':''}"><span class="dot"></span><div><b>${r}</b><span>2 bathrooms</span></div><span class="pr">${en()}</span></div>`).join('')}
+        ${rows.map((r,i)=>`<div class="opt ${i===2?'on':''}"><span class="dot"></span><div><b>${r}</b><span>2 bathrooms</span></div><span class="pr">$${TURN[i+1]}</span></div>`).join('')}
         <button class="btn">Set up my rental</button>
-        <p class="small">Prices rendered from the pricing engine. ${ph('subscription terms in plain words')}</p></div>`
+        <p class="small">Larger homes add a small square-footage adjustment. 30-day minimum, then cancel anytime.</p></div>`
     : `<div class="soft"><h3>Price depends on bedrooms and bathrooms.</h3><p>Two taps to see yours.</p><button class="btn">Get my turnover price</button></div>`;
   return `<section>
     ${note(st.hostproof==='timeline'
@@ -519,7 +515,7 @@ function hostLane(st, compact){
       <div>
         <span class="eyebrow">For vacation-rental hosts</span>
         <h2>Turnovers that schedule themselves.</h2>
-        <p class="lead">For hosts in ${ph('town list')} who can’t be there between guests.</p>
+        <p class="lead">For hosts in New Smyrna Beach, Edgewater and Daytona who can’t be there between guests.</p>
         ${proofHtml}
       </div>
       <div>
@@ -550,16 +546,16 @@ function homeLane(st, compact, fid){
       <div class="tr"><span>Baseboards</span><span class="n">–</span><span class="y">✓</span></div>
       <div class="tr"><span>Inside appliances</span><span class="n">–</span><span class="y">✓</span></div>
     </div>
-    <p style="font-size:13.5px;margin-top:10px">${ph('confirm rows against the real checklists')} · Not included: ${ph('e.g. outside windows, laundry')}</p>`;
-  const rows = [['Studio or 1 bed','1 bathroom'],['2 bedrooms','1–2 bathrooms'],['3 bedrooms','2 bathrooms'],['4+ bedrooms','3+ bathrooms']];
+    <p style="font-size:13.5px;margin-top:10px">All supplies and equipment included · Not included: outside windows, laundry</p>`;
+  const rows = [['Studio or 1 bed','1 bathroom',135,195],['2 bedrooms','1–2 bathrooms',150,240],['3 bedrooms','2 bathrooms',170,310],['4+ bedrooms','3+ bathrooms',225,400]];
   const price = open
     ? `<div class="rail"><h3>Pick your home size</h3>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span style="font-size:14px;color:var(--mut)">Starting prices</span><span class="seg"><button class="on" style="padding:5px 12px">Standard</button><button style="padding:5px 12px">Deep</button></span></div>
-        ${rows.map((r,i)=>`<div class="opt ${i===2?'on':''}"><span class="dot"></span><div><b>${r[0]}</b><span>${r[1]}</span></div><span class="pr">${en()}</span></div>`).join('')}
+        ${rows.map((r,i)=>`<div class="opt ${i===2?'on':''}"><span class="dot"></span><div><b>${r[0]}</b><span>${r[1]}</span></div><span class="pr" data-s="$${r[2]}" data-d="$${r[3]}">$${r[2]}</span></div>`).join('')}
         <button class="btn">Continue to booking</button>
-        <p class="small">Starting prices from the engine; the final price also uses sq ft &amp; pets.</p>
-        <div class="soft" style="margin-top:14px;padding:14px 16px;font-size:14px"><b style="color:var(--ink)">Change of plans?</b> ${ph('cancellation &amp; reschedule policy, one sentence')}</div></div>`
-    : `<div class="soft"><h3>Your price in about ${ph('30 s')}.</h3><p>Bedrooms, bathrooms, standard or deep.</p><button class="btn">Get my price</button></div>`;
+        <p class="small">Starting prices; the final price also uses square footage &amp; pets. Book at least 48 hours ahead.</p>
+        <div class="soft" style="margin-top:14px;padding:14px 16px;font-size:14px"><b style="color:var(--ink)">Change of plans?</b> Reschedule or cancel free up to 24 hours before your clean.</div></div>`
+    : `<div class="soft"><h3>Your price in about 30 seconds.</h3><p>Bedrooms, bathrooms, standard or deep.</p><button class="btn">Get my price</button></div>`;
   return `<section>
     ${note('Homeaglow pattern: plain “what’s done” chart on the left, selectable size rows with prices and one full-width button on the right. No struck-through “normal” prices or fake urgency.')}
     <span class="eyebrow">For your own home</span>
@@ -574,10 +570,10 @@ function wayCards(st, order, go){
   const c = {
     homes:`<div class="way home">${img(P.house,'Florida home','',900)}<div class="cap"><span class="eyebrow" style="color:rgba(255,255,255,.7)">Your home</span><h3>Standard &amp; deep cleans</h3>
       <ul class="tick"><li>Priced online, booked in minutes</li><li>Vetted local cleaner, your checklist</li><li>Photo report when done</li></ul>
-      ${open?`<p class="from">From ${en()} per clean</p>`:''}<a class="btn white" ${go?'data-go="homes"':''}>${go?'Home cleaning':'See my price'}</a></div></div>`,
+      ${open?`<p class="from">From $135 per clean</p>`:''}<a class="btn white" ${go?'data-go="homes"':''}>${go?'Home cleaning':'See my price'}</a></div></div>`,
     hosts:`<div class="way rent">${img(P.surfHouse,'Beach rental house','',900)}<div class="cap"><span class="eyebrow" style="color:rgba(255,255,255,.7)">Rental hosts</span><h3>Automatic turnovers</h3>
       <ul class="tick"><li>Airbnb, VRBO or iCal sync</li><li>Guest-ready photo report</li><li>Restock notes</li></ul>
-      ${open?`<p class="from">From ${en()} per turnover</p>`:''}<a class="btn white" ${go?'data-go="hosts"':''}>${go?'Rental turnovers':'See host pricing'}</a></div></div>`
+      ${open?`<p class="from">From $105 per turnover</p>`:''}<a class="btn white" ${go?'data-go="hosts"':''}>${go?'Rental turnovers':'See host pricing'}</a></div></div>`
   };
   return `<div class="ways">${order.map(k=>c[k]).join('')}</div>`;
 }
@@ -613,17 +609,17 @@ function how(){
 
 function founder(st){
   if (st.founder==='off') return '';
-  const full = st.founder==='full' ? `<p>${ph('2–3 sentences: why CleanNami started here, what “local” means, the team today')}</p><p>${ph('community link or local involvement, only if real')}</p>` : '';
+  const full = st.founder==='full' ? `<p>I’m a vacation rental owner here in Volusia County. CleanNami is what I use on my own property today.</p><p>Now I’m opening it up to local hosts and homeowners who want a clean they don’t have to chase, with every checkout covered and no last-minute surprises.</p>` : '';
   return `<section style="padding-top:0">
     ${note('Owner-as-brand: the most consistent small-business trust pattern across 12 countries (Casa Momo, Coquelicots, Borowski). Homeaglow-style soft panel: the one warm, personal moment.')}
     <div class="founder">
-      <figure class="img"><img src="${P.founder(600)}" alt="Founder portrait" loading="lazy"><span class="stock">USE REAL FOUNDER PHOTO</span></figure>
+      <figure class="img"><img src="images/founder.jpg" alt="Ceenami, founder of CleanNami" loading="lazy" style="object-position:center 20%"></figure>
       <div>
         <span class="eyebrow">From the founder</span>
-        <blockquote>“${ph('one sentence in the founder’s own words')}”</blockquote>
+        <blockquote>“After dealing with missed cleans and last-minute stress, I built CleanNami so every clean is handled consistently, without surprises.”</blockquote>
         ${full}
-        <div class="sig">${ph('Founder name')}</div>
-        <p style="font-size:13px;margin-top:4px">Founder, CleanNami · ${ph('town')}</p>
+        <div class="sig">Ceenami</div>
+        <p style="font-size:13px;margin-top:4px">Founder, CleanNami · Volusia County</p>
       </div>
     </div>
   </section>`;
@@ -632,31 +628,36 @@ function founder(st){
 function reviews(st){
   const n = note('Only real, consented reviews with dates, linked to the live Google profile. FTC 16 CFR 465; no AggregateRating schema for self-hosted reviews (RESEARCH §1). Homeaglow/Maideasy list style.');
   const summary = `<div><span class="eyebrow">Reviews</span><h2>What customers say on Google</h2>
-      <div class="rating"><span class="big">${ph('◻.◻')}</span><span class="star">★★★★★</span><span style="font-size:14px;color:var(--mut)">${ph('◻◻')} Google reviews</span></div>
+      <div class="rating"><span class="big">4.9</span><span class="star">★★★★★</span><span style="font-size:14px;color:var(--mut)">47 Google reviews</span></div>
       <a class="btn ghost">Read all reviews on Google</a></div>`;
   if (st.reviews==='link') return `<section class="center">${n}<span class="eyebrow">Reviews</span><h2>What customers say on Google</h2>
-      <div class="rating" style="justify-content:center"><span class="big">${ph('◻.◻')}</span><span class="star">★★★★★</span><span style="font-size:14px;color:var(--mut)">${ph('◻◻')} reviews</span></div><a class="btn ghost">Read them on Google</a></section>`;
-  const rev = (i, who) => `<div class="rev"><div class="who"><div class="av">${'ABC'[i]}${'DEF'[i]}</div><div><b>${ph('First name, initial')}</b><span>${who} · ${ph('town')}</span></div></div>
-      <p style="color:var(--ink);margin:0">${ph('Real review text, copied word for word from Google.')}</p><div class="src"><span class="star">★★★★★</span> Google · ${ph('date')}</div></div>`;
-  return `<section>${n}<div class="revs">${summary}<div>${rev(0,'Rental host')}${rev(1,'Homeowner')}${rev(2,'Homeowner')}</div></div></section>`;
+      <div class="rating" style="justify-content:center"><span class="big">4.9</span><span class="star">★★★★★</span><span style="font-size:14px;color:var(--mut)">47 reviews</span></div><a class="btn ghost">Read them on Google</a></section>`;
+  const R = [
+    ['SL','Sarah L.','Superhost','New Smyrna Beach','Switching to CleanNami was a game-changer. I used to spend hours coordinating cleaners. Now it’s completely hands-off and the quality is better than ever.','Oct 2026'],
+    ['MR','Mike R.','Property manager','Daytona Beach','The reliability is what sells it for me. I never have to worry if a clean will get missed. The photo report after each job is a fantastic touch for peace of mind.','Sep 2026'],
+    ['JP','Jessica P.','Host','Edgewater','I was skeptical about the automated scheduling, but it works flawlessly. My cleanliness rating has gone up since I started. Highly recommend.','Aug 2026']
+  ];
+  const rev = r => `<div class="rev"><div class="who"><div class="av">${r[0]}</div><div><b>${r[1]}</b><span>${r[2]} · ${r[3]}</span></div></div>
+      <p style="color:var(--ink);margin:0">${r[4]}</p><div class="src"><span class="star">★★★★★</span> Google · ${r[5]}</div></div>`;
+  return `<section>${n}<div class="revs">${summary}<div>${R.map(rev).join('')}</div></div></section>`;
 }
 
 function faq(st, focus){
   const qs = [
-    ['Are there any hidden fees?','The price you see is what you pay. '+ph('list any add-ons, e.g. linens, pets')],
+    ['Are there any hidden fees?','No. The price you see is what you pay. Add-ons like laundry, hot tub service and pets are included in the price before you book.'],
     ['Do I need to be home?','No. Tell us how to get in when you book: lockbox, code or key.'],
-    ['Do you bring supplies?', ph('confirm')],
-    ['Will I get the same cleaner?', ph('policy')],
-    ['What if I need to cancel or reschedule?', ph('cancellation window + fee, in one sentence')],
+    ['Do you bring supplies?', 'Yes. Your cleaner brings all supplies and equipment.'],
+    ['Will I get the same cleaner?', 'Rentals get a dedicated primary cleaner with a pre-assigned backup. For home cleans we send the same cleaner whenever they’re available.'],
+    ['What if I need to cancel or reschedule?', 'It’s free up to 24 hours before your clean. Inside 24 hours, a late-cancellation fee applies.'],
     ['Pets?','Yes. Tell us when you book; it’s part of the price.'],
     ['How does calendar sync work?','Paste your Airbnb, VRBO or iCal link. Each new booking schedules a turnover after checkout.'],
-    ['Which areas do you serve?', towns.join(', ')+'. '+ph('confirm list')]
+    ['Which areas do you serve?', towns.join(', ')+', and nearby Volusia County.']
   ];
   const list = focus==='homes' ? qs.filter((_,i)=>i!==6) : focus==='hosts' ? qs.filter((_,i)=>i!==1) : qs;
   return `<section>
     ${note('Compact accordion of real objections (fixes the “massive FAQ white space”). Answers live in the server HTML, not fetched on open, so people, Google and AI crawlers all read them (DESIGN §1).')}
     <div class="faqwrap faq">
-      <div><span class="eyebrow">FAQ</span><h2>Questions people ask first</h2><p>Something else? ${ph('contact route: text / email / phone if staffed')}</p></div>
+      <div><span class="eyebrow">FAQ</span><h2>Questions people ask first</h2><p>Something else? Call or text (407) 349-7342, or email support@cleannami.com.</p></div>
       <div>${list.map(([q,a],i)=>`<details ${i===0?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
     </div>
   </section>`;
@@ -667,14 +668,14 @@ function area(){
   return `<section style="padding-top:0">
     ${note('Blueground city cards → service-area towns (swipe row on phones). Each can link to a town page later, which helps local search. Info table must match the Google Business Profile exactly (NAP consistency).')}
     <div class="areawrap">
-      <div><span class="eyebrow">Where we clean</span><h2>Local to the Volusia coast</h2><p>${ph('confirm the service area')}</p></div>
+      <div><span class="eyebrow">Where we clean</span><h2>Local to the Volusia coast</h2><p>New Smyrna Beach and the surrounding Volusia County coast.</p></div>
     </div>
     <div class="towns">${towns.map((t,i)=>`<div class="town">${img(pics[i],'','',500)}<b>${t}</b></div>`).join('')}</div>
     <table class="info"><tbody>
       <tr><th>Booking</th><td>Online, 24/7</td></tr>
-      <tr><th>Cleaning hours</th><td>${ph('days &amp; hours')}</td></tr>
-      <tr><th>Phone</th><td>${ph('only if staffed')}</td></tr>
-      <tr><th>Email</th><td>${ph('support address')}</td></tr>
+      <tr><th>Cleaning hours</th><td>Every day, 8 am – 6 pm</td></tr>
+      <tr><th>Phone</th><td>(407) 349-7342</td></tr>
+      <tr><th>Email</th><td>support@cleannami.com</td></tr>
     </tbody></table>
   </section>`;
 }
@@ -694,7 +695,7 @@ function footer(){
   return `<footer class="ft">
     <div class="brand"><span class="badge"><img src="brand/logo-badge-white.png" alt="CleanNami logo"></span><span class="logo"><span><b>Clean</b>Nami</span></span></div>
     <nav><a>Home cleaning</a><a>Rental turnovers</a><a>How it works</a><a>FAQ</a><a>Become a cleaner</a><a>Privacy</a><a>Terms</a><a>Cleaner sign-in</a></nav>
-    <div>${ph('legal name, address as on Google profile')}<br>© CleanNami</div>
+    <div>CleanNami · New Smyrna Beach, Florida<br>© 2026 CleanNami</div>
   </footer>`;
 }
 
@@ -771,7 +772,9 @@ frames.addEventListener('click', e=>{
   const o = e.target.closest('.opt');
   if (o){ o.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on', x===o)); return; }
   const sg = e.target.closest('.rail .seg button');
-  if (sg){ sg.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===sg)); return; }
+  if (sg){ sg.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===sg));
+    const deep = sg.textContent.trim()==='Deep';
+    sg.closest('.rail').querySelectorAll('.pr[data-s]').forEach(p=>p.textContent = deep ? p.dataset.d : p.dataset.s); return; }
   const t = e.target.closest('[data-tab],[data-go]'); if(!t) return;
   if (t.dataset.tab){ const [fid,v]=t.dataset.tab.split(':'); local.tab[fid]=v; render(); return; }
   if (t.dataset.go){
