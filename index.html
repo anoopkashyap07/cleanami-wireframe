@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CleanNami Homepage Wireframes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* v2 — "Homeaglow × Blueground" direction, approved 26 Nov 2026.
+   Palette A (warm paper) and B (clean white) both switchable. Figtree everywhere except the logo (Arkhip). */
+@font-face{font-family:Arkhip;src:url("brand/Arkhip_font.ttf") format("truetype");font-display:swap}
+:root{--tool:#EDEDEA;--tline:#D9D9D4;--tink:#1d1d1b;--tmut:#66655f}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--tool);color:var(--tink);font:14px/1.45 Figtree,system-ui,sans-serif}
+button,select{font:inherit;color:inherit}
+
+/* ---------- toolbar (tool chrome, not design) ---------- */
+.bar{position:sticky;top:0;z-index:50;background:#fbfbf9;border-bottom:1px solid var(--tline);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.bar h1{font-size:14px;margin:0 8px 6px 0;font-weight:700;white-space:nowrap}
+.grp{display:flex;flex-direction:column;gap:3px}
+.grp>span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--tmut)}
+.tseg{display:inline-flex;border:1px solid var(--tline);border-radius:8px;overflow:hidden;background:#fff}
+.tseg button{border:0;background:none;padding:5px 10px;cursor:pointer;min-height:30px;white-space:nowrap}
+.tseg button+button{border-left:1px solid var(--tline)}
+.tseg button[aria-pressed="true"]{background:#262624;color:#fff}
+.more{width:100%;display:none;flex-wrap:wrap;gap:10px 18px;padding-top:6px;border-top:1px dashed var(--tline)}
+.more.open{display:flex}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;align-items:center}
+.legend i{font-style:normal}
+
+.canvas{padding:24px 16px 80px;overflow-x:auto}
+.frames{display:flex;gap:28px;justify-content:center;align-items:flex-start;min-width:min-content}
+.fwrap{display:flex;flex-direction:column;gap:6px}
+.flabel{font-size:12px;font-weight:600;color:var(--tmut)}
+.url{font:12px ui-monospace,Consolas,monospace;background:#fff;border:1px solid var(--tline);border-radius:10px 10px 0 0;padding:6px 10px;color:var(--tmut)}
+.frame{container-type:inline-size;border:1px solid var(--tline);border-top:0;box-shadow:0 2px 18px rgba(0,0,0,.07);position:relative;overflow:clip}
+.frame.m{width:390px}
+.frame.d{width:1280px}
+
+/* ---------- palettes ---------- */
+.frame{--brand:#0915AC;--brand-700:#070F86;--brand-tint:#3A44BD;--brand-50:#EEF0FB}
+.frame[data-pal="A"]{--bg:#FBF9F5;--surf:#FFFFFF;--ink:#12163A;--mut:#575B71;--line:#E8E2D7;--soft:#F3EEE5;
+  --grad:linear-gradient(170deg,#E9ECFA 0%,#F3F0F3 45%,#F8F2E8 80%,#FBF9F5 100%);--ok:#0915AC;--band:#12163A}
+.frame[data-pal="B"]{--bg:#FFFFFF;--surf:#FFFFFF;--ink:#0D1033;--mut:#50546A;--line:#E4E6EE;--soft:#F4F5F9;
+  --grad:linear-gradient(170deg,#E8EBFB 0%,#F1F3FB 45%,#E8F5F2 85%,#FFFFFF 100%);--ok:#0F8A7E;--band:#0F8A7E}
+
+/* ---------- design system inside the frame ---------- */
+.w{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+.w p{margin:0 0 10px;color:var(--mut)}
+.w a{color:inherit;text-decoration:none;cursor:pointer}
+.w section{padding:44px 18px;position:relative}
+.w h2{font-weight:700;font-size:30px;line-height:1.1;letter-spacing:-.025em;margin:4px 0 10px}
+.w h3{font-weight:700;font-size:18px;letter-spacing:-.01em;margin:0 0 6px;color:var(--ink)}
+.w .lead{font-size:17px}
+.w .eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-tint);display:block}
+.w .center{text-align:center}
+.w .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:#fff;font-weight:600;font-size:15px;min-height:48px;padding:0 24px;border-radius:999px;border:0;cursor:pointer;white-space:nowrap}
+.w .btn:hover{background:var(--brand-700)}
+.w .btn.full{width:100%}
+.w .btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+.w .btn.ghost{background:var(--surf);color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--line)}
+.w .btn.white{background:#fff;color:var(--brand)}
+.w .lnk{color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:4px;background:none;border:0;padding:0;cursor:pointer}
+.w .ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.w ul.tick{list-style:none;margin:0;padding:0}
+.w ul.tick li{display:flex;gap:10px;padding:5px 0;color:var(--ink)}
+.w ul.tick li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;background:var(--ok);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center/contain no-repeat}
+.w .soft{background:var(--soft);border-radius:18px;padding:18px}
+.w .seg{display:inline-flex;background:rgba(255,255,255,.75);border-radius:99px;padding:3px;box-shadow:inset 0 0 0 1px var(--line)}
+.w .seg button{border:0;background:none;padding:7px 16px;border-radius:99px;cursor:pointer;color:var(--mut);font-size:14px}
+.w .seg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+/* placeholders + notes */
+.ph{background:#FFF4CC;color:#5c4700;border-radius:4px;padding:0 5px;font-size:.9em;font-weight:600;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.en{background:#E7EEFF;color:#1e3c86;border:1px dashed #4d74d1;border-radius:4px;padding:0 5px;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.note{display:none;background:#F1EBFF;border-left:3px solid #7657c4;border-radius:8px;padding:8px 12px;margin:0 0 16px;font-size:12.5px;line-height:1.45;color:#3d2a78;text-align:left}
+.shownotes .note{display:block}
+.note b{color:#2b1a63}
+
+figure.img{margin:0;position:relative;border-radius:18px;overflow:hidden;background:#dcdcdc}
+figure.img img{display:block;width:100%;height:100%;object-fit:cover}
+figure.img .stock{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font:600 10px/1 ui-monospace,Consolas,monospace;letter-spacing:.05em;padding:4px 6px;border-radius:4px}
+
+/* header */
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;gap:12px;background:var(--bg)}
+.logo{display:inline-flex;align-items:center;gap:9px;font-family:Arkhip,Georgia,serif;font-size:21px;line-height:1;color:rgba(9,21,172,.6);white-space:nowrap}
+.logo b{font-weight:400;color:var(--brand)}
+.logo img{width:34px;height:34px;border-radius:50%;display:block}
+.nav{display:none;gap:26px;font-size:15px;font-weight:500}
+.hdr .right{display:flex;gap:14px;align-items:center;font-size:15px;font-weight:500}
+.hdr .desk{display:none}
+.burger{font-size:20px;line-height:1;padding:6px}
+
+/* hero */
+.hero{background:var(--grad);padding-top:28px!important}
+.hero h1{font-weight:700;font-size:34px;line-height:1.06;letter-spacing:-.035em;margin:0 0 12px;text-align:center;color:var(--ink)}
+.hero .sub{text-align:center;font-size:17px;margin:0 auto 22px;max-width:620px}
+.hero .switch{display:flex;justify-content:center;margin-bottom:12px}
+.pbar{background:#fff;border-radius:22px;padding:8px;box-shadow:0 10px 30px rgba(13,16,51,.10),0 1px 0 rgba(13,16,51,.04);max-width:860px;margin:0 auto}
+.pbar .fields{display:flex;flex-direction:column}
+.pbar .f{padding:10px 12px;border-bottom:1px solid var(--line);min-width:0;display:flex;flex-direction:column}
+.pbar label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.pbar select{border:0;background:none;font-size:15px;color:var(--mut);padding:0;appearance:none;cursor:pointer}
+.pbar .btn{margin-top:8px;width:100%}
+.pbar .result{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 12px 4px;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.pbar .result strong{font-size:22px;color:var(--ink)}
+.hero .fine{text-align:center;font-size:13px;margin:10px 0 0}
+.hero .ctas{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:0 auto}
+.trustline{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin-top:16px;font-size:14px;color:var(--mut);text-align:center}
+.star{color:#E0A100;letter-spacing:1px}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 120px;grid-template-areas:"b b" "a c";gap:10px;margin-top:28px}
+.mosaic .m-d,.mosaic .m-e,.mosaic .m-f,.mosaic .m-g{display:none}
+.hero .alt{text-align:center;margin-top:14px;font-size:15px}
+
+/* facts row */
+.facts{display:grid;grid-template-columns:1fr 1fr;row-gap:22px;padding:36px 18px 8px!important}
+.facts div{text-align:center;padding:2px 10px}
+.facts div:nth-child(even){border-left:1px solid var(--line)}
+.facts .ico{width:26px;height:26px;color:var(--ink);margin-bottom:6px}
+.facts b{display:block;font-size:16px;line-height:1.25;color:var(--ink)}
+.facts span{font-size:13.5px;color:var(--mut)}
+
+/* proof (big photo + floating card + report) */
+.proofpic{position:relative;border-radius:22px;overflow:hidden}
+.proofpic>figure{height:240px;border-radius:0}
+.float{background:var(--brand);color:#fff;padding:24px}
+.float .eyebrow{color:rgba(255,255,255,.7)}
+.float h3{color:#fff;font-size:24px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 10px}
+.float p{color:rgba(255,255,255,.85)}
+.report{background:#fff;padding:16px;color:#12163A;border-top:1px solid var(--line)}
+.report .top{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:10px}
+.report .top b{font-size:14px}
+.report .okc{color:#0F8A7E;font-weight:600;white-space:nowrap}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.thumbs figure{margin:0;height:72px;border-radius:8px;overflow:hidden;position:relative}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs .ts{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;padding:1px 4px;border-radius:3px}
+.report ul.tick li{font-size:13px;padding:3px 0}
+.report .ex{font-size:11px;color:#777;margin-top:6px}
+.under{display:grid;grid-template-columns:1fr;margin-top:22px}
+.under>div{padding:16px 0;border-top:1px solid var(--line)}
+.under p{margin:0;font-size:15px}
+
+/* lanes */
+.split{display:grid;gap:28px}
+.tl{list-style:none;margin:16px 0 0;padding:0}
+.tl li{position:relative;padding:0 0 18px 70px;min-height:44px}
+.tl li::before{content:"";position:absolute;left:54px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.tl li::after{content:"";position:absolute;left:58px;top:20px;bottom:-2px;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl time{position:absolute;left:0;top:0;font-weight:700;font-variant-numeric:tabular-nums;font-size:14px;color:var(--ink)}
+.tl b{display:block;color:var(--ink)}
+.tl span{font-size:14.5px;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.tiles>div{background:var(--surf);border-radius:16px;padding:16px;box-shadow:inset 0 0 0 1px var(--line)}
+.tiles p{font-size:14px;margin:0}
+.rail h3{font-size:20px}
+.opt{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);margin-top:10px;cursor:pointer}
+.opt .dot{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B9BCCB;flex:none}
+.opt.on{box-shadow:inset 0 0 0 2px var(--brand)}
+.opt.on .dot{box-shadow:inset 0 0 0 5px var(--brand)}
+.opt b{display:block;font-size:15px;color:var(--ink)}
+.opt span{font-size:13px;color:var(--mut)}
+.opt .pr{margin-left:auto;text-align:right}
+.rail .btn{width:100%;margin-top:14px}
+.rail .small{font-size:13px;margin-top:10px}
+.sit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 26px}
+.sit button{text-align:left;border:0;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);border-radius:16px;padding:14px;min-height:84px;cursor:pointer}
+.sit button:hover{box-shadow:inset 0 0 0 2px var(--brand)}
+.sit button b{display:block;color:var(--ink);margin-bottom:2px}
+.sit button small{color:var(--mut);font-size:13px}
+.sit button[disabled]{opacity:.55;cursor:not-allowed}
+.chart{border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:var(--surf)}
+.chart .tr{display:grid;grid-template-columns:1.6fr 1fr 1fr;padding:12px 16px;font-size:14.5px;align-items:center}
+.chart .tr+.tr{border-top:1px solid var(--line)}
+.chart .tr.h{background:var(--soft);font-size:12.5px;font-weight:600;color:var(--mut)}
+.chart .y{color:var(--ok);font-weight:700}
+.chart .n{color:#B9BCCB}
+.band{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--soft);border-radius:22px;padding:20px}
+.band b{color:var(--ink);font-size:17px}
+.band p{margin:2px 0 0;font-size:15px}
+
+/* two ways cards */
+.ways{display:grid;gap:16px;margin-top:22px}
+.way{border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.way>figure{height:210px;border-radius:0}
+.way .cap{padding:22px;color:#fff;flex:1;display:flex;flex-direction:column}
+.way.home .cap{background:var(--brand)}
+.way.rent .cap{background:var(--band)}
+.way h3{color:#fff;font-size:22px}
+.way .cap p{color:rgba(255,255,255,.85);font-size:15px}
+.way ul.tick li{color:#fff;font-size:15px}
+.way ul.tick li::before{background:#fff}
+.way .from{margin:12px 0 0;color:rgba(255,255,255,.85);font-size:14px}
+.way .btn{margin-top:16px;align-self:flex-start}
+
+/* how */
+.steps{display:grid;gap:0;margin-top:18px}
+.steps>div{padding:18px 0;border-top:1px solid var(--line)}
+.steps .num{font-size:15px;font-weight:700;color:var(--brand);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand-50);margin-bottom:10px}
+.steps p{margin:0}
+
+/* founder */
+.founder{display:grid;gap:20px;background:var(--soft);border-radius:26px;padding:20px}
+.founder>figure{height:260px}
+.founder blockquote{margin:6px 0 12px;font-size:21px;line-height:1.35;letter-spacing:-.01em;color:var(--ink);font-weight:500}
+.sig{font-family:"Segoe Script","Brush Script MT",cursive;font-size:22px;color:var(--ink)}
+
+/* reviews */
+.revs{display:grid;gap:8px}
+.rating{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 12px}
+.rating .big{font-size:40px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.rev{padding:18px 0;border-top:1px solid var(--line)}
+.who{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink);flex:none}
+.who b{display:block;font-size:15px;color:var(--ink)}
+.who span{font-size:13px;color:var(--mut)}
+.rev .src{font-size:13px;color:var(--mut);margin-top:6px}
+
+/* faq */
+.faq details{border-top:1px solid var(--line);padding:16px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{font-weight:600;cursor:pointer;color:var(--ink);font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font-weight:400;font-size:22px;line-height:1;color:var(--brand)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:10px 0 0}
+
+/* area */
+.towns{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -18px 0;padding:0 18px 4px;scrollbar-width:none}
+.town{flex:0 0 62%;scroll-snap-align:start}
+.town figure{height:150px;border-radius:16px}
+.town b{display:block;margin-top:8px;color:var(--ink)}
+.info{margin-top:22px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:var(--surf);width:100%;border-collapse:collapse;font-size:15px}
+.info th,.info td{text-align:left;padding:12px 16px;border-top:1px solid var(--line)}
+.info tr:first-child th,.info tr:first-child td{border-top:0}
+.info th{color:var(--mut);font-weight:500;width:40%}
+
+/* final + footer + sticky */
+.final{background:var(--grad);text-align:center}
+.final .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.ft{padding:30px 18px;font-size:14px;color:var(--mut);border-top:1px solid var(--line);display:grid;gap:18px}
+.ft .brand{display:flex;align-items:center;gap:14px}
+.badge{width:96px;height:96px;border-radius:50%;background:var(--brand);display:grid;place-items:center;flex:none}
+.badge img{width:84%;display:block}
+.ft nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.sticky{position:sticky;bottom:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 12px;display:flex;gap:8px}
+.sticky .btn{flex:1}
+.sticky .call{flex:none;width:52px;padding:0;background:#fff;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--line)}
+
+/* ---------- desktop (container queries) ---------- */
+@container (min-width:760px){
+  .w section{padding:80px max(64px,calc((100cqw - 1120px)/2))}
+  .w h2{font-size:40px}
+  .hdr{padding:18px max(64px,calc((100cqw - 1120px)/2))}
+  .logo{font-size:26px;gap:10px}.logo img{width:42px;height:42px}
+  .nav,.hdr .desk{display:flex}.burger{display:none}
+  .hero{padding-top:56px!important;padding-bottom:72px!important}
+  .hero h1{font-size:58px;max-width:900px;margin-left:auto;margin-right:auto}
+  .hero .sub{font-size:19px}
+  .pbar{border-radius:999px;padding:8px 8px 8px 14px}
+  .pbar .row1{display:flex;align-items:stretch}
+  .pbar .fields{flex-direction:row;flex:1}
+  .pbar .f{flex:1;border-bottom:0;border-right:1px solid var(--line);padding:6px 18px}
+  .pbar .f:last-child{border-right:0}
+  .pbar .btn{margin:0;width:auto;padding:0 30px;font-size:16px}
+  .pbar .result{padding:10px 24px 6px;border-top:1px solid var(--line);margin-top:8px}
+  .hero .ctas{flex-direction:row;justify-content:center;max-width:none}
+  .mosaic{grid-template-columns:1fr 1.05fr 1.05fr 1fr;grid-template-rows:130px 96px 200px;grid-template-areas:"a b b c" "d b b e" "d f g e";gap:12px;margin-top:48px}
+  .mosaic .m-d,.mosaic .m-e,.mosaic .m-f,.mosaic .m-g{display:block}
+  .facts{grid-template-columns:repeat(4,1fr);padding:44px max(64px,calc((100cqw - 1120px)/2)) 8px!important}
+  .facts div+div{border-left:1px solid var(--line)}
+  .proofpic{height:560px}
+  .proofpic>figure{height:100%}
+  .float{position:absolute;left:36px;top:36px;width:420px;border-radius:22px;padding:30px}
+  .float h3{font-size:30px}
+  .report{position:absolute;right:36px;bottom:36px;width:340px;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.18);border:0}
+  .thumbs figure{height:78px}
+  .under{grid-template-columns:repeat(3,1fr);gap:28px}
+  .split{grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+  .rail{position:sticky;top:20px}
+  .sit{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+  .ways{grid-template-columns:1fr 1fr;gap:20px}
+  .way>figure{height:300px}
+  .steps{grid-template-columns:repeat(3,1fr);gap:36px}
+  .founder{grid-template-columns:280px 1fr;gap:40px;align-items:center;padding:32px}
+  .founder>figure{height:320px}
+  .founder blockquote{font-size:26px}
+  .revs{grid-template-columns:1fr 1.5fr;gap:56px}
+  .revs .rev:first-child{border-top:0;padding-top:0}
+  .faqwrap{display:grid;grid-template-columns:1fr 1.6fr;gap:56px}
+  .towns{display:grid;grid-template-columns:repeat(5,1fr);overflow:visible;margin:24px 0 0;padding:0}
+  .town figure{height:170px}
+  .areawrap{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:end}
+  .ft{grid-template-columns:auto 1fr auto;align-items:center;padding:36px max(64px,calc((100cqw - 1120px)/2))}
+  .badge{width:110px;height:110px}
+  .sticky{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar">
+  <h1>CleanNami · homepage wireframes v2</h1>
+  <div class="grp"><span>1 · Audience</span><div class="tseg" data-k="preset">
+    <button data-v="hosts">Hosts first</button><button data-v="homes">Homeowners first</button><button data-v="equal">Truly equal</button></div></div>
+  <div class="grp"><span>2 · Structure</span><div class="tseg" data-k="structure">
+    <button data-v="all">All on homepage</button><button data-v="switch">Switchboard + 2 pages</button></div></div>
+  <div class="grp" id="pagegrp"><span>Page</span><div class="tseg" data-k="page">
+    <button data-v="home">/</button><button data-v="hosts">/hosts</button><button data-v="homes">/homes</button></div></div>
+  <div class="grp"><span>3 · Price</span><div class="tseg" data-k="price">
+    <button data-v="open">Open</button><button data-v="hidden">Hidden until tapped</button></div></div>
+  <div class="grp"><span>Colour</span><div class="tseg" data-k="pal">
+    <button data-v="A">A · warm paper</button><button data-v="B">B · clean white</button></div></div>
+  <div class="grp"><span>View</span><div class="tseg" data-k="view">
+    <button data-v="mobile">Phone 390</button><button data-v="desktop">Desktop 1280</button><button data-v="compare">Compare 3 audiences</button></div></div>
+  <div class="grp"><span>Research notes</span><div class="tseg" data-k="notes">
+    <button data-v="on">On</button><button data-v="off">Off</button></div></div>
+  <div class="grp"><span>&nbsp;</span><div class="tseg"><button id="moreBtn" aria-expanded="false">Section options ▾</button></div></div>
+
+  <div class="more" id="more">
+    <div class="grp"><span>Founder section</span><div class="tseg" data-k="founder">
+      <button data-v="off">Off</button><button data-v="short">Short note</button><button data-v="full">Full story</button></div></div>
+    <div class="grp"><span>Move-In / Out</span><div class="tseg" data-k="movein">
+      <button data-v="hide">Hidden</button><button data-v="soon">“Coming soon”</button><button data-v="live">Live</button></div></div>
+    <div class="grp"><span>Spanish</span><div class="tseg" data-k="spanish">
+      <button data-v="off">Off</button><button data-v="line">One line under hero</button><button data-v="toggle">EN/ES switch in header</button></div></div>
+    <div class="grp"><span>Host proof style</span><div class="tseg" data-k="hostproof">
+      <button data-v="timeline">Turnover-day timeline</button><button data-v="cards">Feature tiles</button></div></div>
+    <div class="grp"><span>Homeowner entry</span><div class="tseg" data-k="homeentry">
+      <button data-v="sit">“Which sounds like you?”</button><button data-v="compare">Standard vs Deep only</button></div></div>
+    <div class="grp"><span>Reviews</span><div class="tseg" data-k="reviews">
+      <button data-v="cards">Review list</button><button data-v="link">Rating + link only</button></div></div>
+    <div class="grp"><span>Sticky phone CTA</span><div class="tseg" data-k="sticky">
+      <button data-v="on">On</button><button data-v="off">Off</button></div></div>
+    <div class="legend"><span class="ph">CLIENT: …</span><i>fact the client owes</i>
+      <span class="en">$◻◻◻</span><i>value from pricing engine</i>
+      <span class="note" style="display:inline-block;margin:0;padding:2px 8px">note</span><i>research rationale</i>
+      <i>· “STOCK” photos are placeholders · logo + wordmark are the real brand assets (brand/)</i></div>
+  </div>
+</div>
+
+<div class="canvas"><div class="frames" id="frames"></div></div>
+
+<script>
+/* ================= state ================= */
+const DEF = {preset:'equal',structure:'all',page:'home',price:'open',pal:'A',view:'mobile',notes:'on',
+  founder:'short',movein:'hide',spanish:'off',hostproof:'timeline',homeentry:'sit',reviews:'cards',sticky:'on'};
+let S = Object.assign({}, DEF);
+const local = {tab:{}, beds:{}, ct:{}};     // per-frame UI state
+try{ const h = new URLSearchParams(location.hash.slice(1)); for (const k in DEF) if (h.get(k)) S[k]=h.get(k); }catch(e){}
+
+/* ================= helpers ================= */
+const U = id => w => `https://images.unsplash.com/photo-${id}?w=${w}&q=70&auto=format&fit=crop`;
+const P = {
+  mop:U('1758273238415-01ec03d9ef27'), coastalBed:U('1770414173168-f6c666501225'), bed:U('1618773928121-c32242e63f39'),
+  bed2:U('1549638441-b787d2e11f14'), house:U('1561831710-3a8abd9657cf'), surfHouse:U('1715383908832-b19798e7fee7'),
+  cleaner:U('1581578731548-c64695cc6952'), founder:U('1662850886700-4ec19bd30d11'), kitchen:U('1556911220-bff31c812dba'),
+  bath:U('1584622650111-993a426fbf0a'), balcony:U('1695259496167-c05f25f1d793'), vacuum:U('1686178827149-6d55c72d81df')
+};
+const img = (p, alt='', cls='', w=900, style='') => `<figure class="img ${cls}" ${style?`style="${style}"`:''}><img src="${p(w)}" alt="${alt}" loading="lazy"><span class="stock">STOCK</span></figure>`;
+const ph = t => `<span class="ph">${t}</span>`;
+const en = (t='$◻◻◻') => `<span class="en" title="Pulled live from the pricing engine">${t}</span>`;
+const note = t => `<div class="note"><b>Why:</b> ${t}</div>`;
+const towns = ['New Smyrna Beach','Edgewater','Daytona Beach','Port Orange','Ormond Beach'];
+const ICON = {
+  tag:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  cam:'<path d="M3 8a2 2 0 0 1 2-2h2.5l1.5-2h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.5"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>'
+};
+const ico = k => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+const opts = (arr, sel) => arr.map(v=>`<option ${v===sel?'selected':''}>${v}</option>`).join('');
+
+/* ================= sections ================= */
+function header(st){
+  const es = st.spanish==='toggle' ? `<span class="seg desk" style="font-size:12px"><button class="on" style="padding:4px 10px">EN</button><button style="padding:4px 10px">ES</button></span>` : '';
+  return `<header class="hdr">
+    <a class="logo" aria-label="CleanNami home"><img src="brand/logo-mark.png" alt=""><span><b>Clean</b>Nami</span></a>
+    <nav class="nav"><a data-go="homes">Home cleaning</a><a data-go="hosts">Rental turnovers</a><a>How it works</a><a>FAQ</a></nav>
+    <div class="right">${es}<span class="desk">${ph('staffed phone?')}</span><a class="desk">Log in</a><a class="btn sm">Book a clean</a><span class="burger">☰</span></div>
+  </header>`;
+}
+
+function priceBar(st, lane, fid){
+  const key = fid+lane, b = local.beds[key] || '3 bedrooms', ct = local.ct[fid] || 'Standard';
+  const beds = `<div class="f"><label>Bedrooms</label><select data-beds="${key}">${opts(['1 bedroom','2 bedrooms','3 bedrooms','4 bedrooms','5+ bedrooms'], b)}</select></div>`;
+  const baths = `<div class="f"><label>Bathrooms</label><select>${opts(['1 bath','2 baths','3 baths','4+ baths'],'2 baths')}</select></div>`;
+  const third = lane==='hosts'
+    ? `<div class="f"><label>Calendar</label><select>${opts(['Airbnb','VRBO','Other iCal'],'Airbnb')}</select></div>`
+    : `<div class="f"><label>Clean</label><select data-ct="${fid}">${opts(['Standard','Deep'], ct)}</select></div>`;
+  const btn = lane==='hosts' ? 'Set up my rental' : 'Book this clean';
+  const short = b.replace(/ bedrooms?/,' bd');
+  const result = lane==='hosts'
+    ? `<span>Per turnover · ${short} / 2 ba · ${ph('confirm what the base price includes')}</span><strong>${en()}</strong>`
+    : `<span>${ct} clean · ${short} / 2 ba · final price also uses sq ft &amp; pets</span><strong>${en()}</strong>`;
+  return `<form class="pbar" onsubmit="return false"><div class="row1"><div class="fields">${beds}${baths}${third}</div><button class="btn" type="button">${btn}</button></div>
+    <div class="result">${result}</div></form>`;
+}
+
+function mosaic(lead){
+  const order = {homes:[P.bed,P.mop,P.coastalBed], hosts:[P.bed,P.coastalBed,P.balcony], equal:[P.bed,P.mop,P.coastalBed]}[lead];
+  const rest = [P.kitchen,P.cleaner,P.bath, lead==='hosts'?P.mop:P.balcony];
+  const all = [...order, ...rest];
+  return `<div class="mosaic">${'abcdefg'.split('').map((a,i)=>img(all[i],'',`m-${a}`, a==='b'?1100:500, `grid-area:${a}`)).join('')}</div>`;
+}
+
+function hero(st, fid, lane){
+  const tab = lane==='equal' ? (local.tab[fid] || 'homes') : lane;
+  const open = st.price==='open';
+  const H = {
+    hosts:{h1:'Vacation rental turnovers, scheduled from your calendar.',
+      sub:'Connect Airbnb, VRBO or any iCal link. We clean after every checkout in New Smyrna and Daytona, and send a photo report before your next guest arrives.',
+      alt:`Cleaning your own home? <button class="lnk" data-go="homes">Home cleaning</button>`, cta:'Get my turnover price'},
+    homes:{h1:'House cleaning in New Smyrna Beach, priced before you book.',
+      sub:'Standard or deep clean, booked online. A vetted local cleaner, your checklist, and a photo report when they’re done.',
+      alt:`Renting your place out? <button class="lnk" data-go="hosts">Rental turnovers</button>`, cta:'Get my price'},
+    equal:{h1:'House cleaning and rental turnovers in New Smyrna Beach.',
+      sub:'See your price before you book. Get a photo report when your cleaner is done.', alt:''}
+  };
+  const h = H[lane];
+  const sw = lane==='equal' ? `<div class="switch"><span class="seg" role="tablist">
+      <button class="${tab==='homes'?'on':''}" data-tab="${fid}:homes">My home</button>
+      <button class="${tab==='hosts'?'on':''}" data-tab="${fid}:hosts">My rental</button></span></div>` : '';
+  const action = open ? priceBar(st, tab, fid)
+    : `<div class="ctas"><button class="btn">${H[tab].cta||'Get my price'}</button>${lane==='equal'?'':''}</div>
+       <p class="fine">Your exact price in about ${ph('30 s, verify')}. No call, no email first.</p>`;
+  const es = st.spanish==='line' ? `<p class="alt"><a class="lnk">¿Prefiere español? Vea precios en español</a></p>` : '';
+  return `<section class="hero">
+    ${note(lane==='equal'
+      ? 'Two equal choices in the first screen, no ZIP wall (RESEARCH §3.1). One switch drives one price bar, so the two price stories never mix. Blueground layout: centred headline, one input bar, collage below.'
+      : 'Local headline + price + one primary action in screen 1 (NN/g: 57% of viewing above the fold). The other audience gets one quiet link, not a second hero.')}
+    ${open ? note('Price open: the bar pre-fills the existing booking modal (skips step 1). Server-render the default 3 bd / 2 ba price so crawlers and slow phones see a number (DESIGN §1, §5).') : note('Price hidden: the button opens the booking modal at step 1. Calmer, but loses the “play with the price” trust and gives AI crawlers no number.')}
+    <h1>${h.h1}</h1>
+    <p class="sub">${h.sub}</p>
+    ${sw}${action}
+    <div class="trustline"><span><span class="star">★★★★★</span> ${ph('◻.◻ · ◻◻ reviews')} on Google</span><span>Photo report after every clean</span></div>
+    ${h.alt?`<p class="alt">${h.alt}</p>`:''}${es}
+    ${note('Phone: collage after the price bar (1 big + 2, owner’s pick); desktop: 7-photo Blueground-style collage. Only the big photo loads eagerly; the rest lazy, to protect LCP.')}
+    ${mosaic(lane==='equal'?'equal':lane)}
+  </section>`;
+}
+
+function facts(){
+  return `<div class="facts">
+    <div>${ico('tag')}<b>Priced up front</b><span>No call, no quote form</span></div>
+    <div>${ico('cam')}<b>Photo report</b><span>After every clean</span></div>
+    <div>${ico('cal')}<b>Calendar sync</b><span>Airbnb, VRBO, any iCal</span></div>
+    <div>${ico('pin')}<b>Local cleaners</b><span>${ph('insured? vetted? only if true')}</span></div>
+  </div>`;
+}
+
+function proof(st, focus){
+  const open = st.price==='open';
+  const C = {
+    hosts:['After every turnover','Photos of every room, before your next guest arrives.'],
+    homes:['After every clean','See the work, even when you weren’t home.'],
+    equal:['After every clean','Proof the job was done right.']
+  }[focus];
+  const sync = `<div><h3>Schedules itself</h3><p>Connect Airbnb, VRBO or any iCal link. A new booking means a new turnover, no messages.</p></div>`;
+  const incl = `<div><h3>What’s included</h3><p>Kitchen, bathrooms, floors and dusting. Deep adds inside appliances and baseboards. ${ph('confirm lists + supplies')}</p></div>`;
+  const guar = `<div><h3>${ph('Named guarantee')}</h3><p>e.g. “Not right? Tell us within 24 h and we re-clean free.” Only if the policy exists.</p></div>`;
+  const price = `<div><h3>${open?`From ${en()}`:'Exact price, online'}</h3><p>${open?'The same number you pay at checkout.':'<button class="lnk">See yours</button>'}</p></div>`;
+  const under = focus==='hosts' ? [sync,guar,price] : focus==='homes' ? [incl,guar,price] : [sync,incl,guar];
+  return `<section>
+    ${note('Screen 2 = proof, not adjectives. Showing the work raises perceived value (Buell & Norton 2011). Homeaglow/Hipcamp structure: big rounded photo + floating card; the report card is the product, shown like Breezeway shows its app.')}
+    <div class="proofpic">
+      ${img(P.bed2,'Rental bedroom ready for guests','',1600)}
+      <div class="float"><span class="eyebrow">${C[0]}</span><h3>${C[1]}</h3>
+        <p>Timestamped photos and the completed checklist are sent to you automatically.</p>
+        <a class="btn white">See a sample report</a></div>
+      <div class="report">
+        <div class="top"><b>Job report · ${ph('sample address')}</b><span class="okc">✓ Done</span></div>
+        <div class="thumbs">
+          <figure><img src="${P.bed(240)}" alt=""><span class="ts">11:42</span></figure>
+          <figure><img src="${P.kitchen(240)}" alt=""><span class="ts">12:05</span></figure>
+          <figure><img src="${P.bath(240)}" alt=""><span class="ts">12:31</span></figure>
+        </div>
+        <ul class="tick" style="margin-top:8px"><li>Checked in on site at 11:20</li><li>24 / 24 checklist tasks done</li><li>Restock note: ${ph('“2 rolls paper towel left”')}</li></ul>
+        <div class="ex">Example. Replace with a real, anonymised report.</div>
+      </div>
+    </div>
+    <div class="under">${under.join('')}</div>
+  </section>`;
+}
+
+function hostLane(st, compact){
+  const open = st.price==='open';
+  if (compact) return `<section style="padding-top:0"><div class="band"><div><b>Rent your place out?</b><p>Turnovers scheduled from your Airbnb or VRBO calendar, with a photo report every time.</p></div><button class="btn ghost" data-go="hosts">Rental turnovers</button></div></section>`;
+  const proofHtml = st.hostproof==='timeline'
+    ? `<ol class="tl">
+        <li><time>11:00</time><b>Guest checks out</b><span>The turnover was booked automatically from your calendar.</span></li>
+        <li><time>11:20</time><b>Cleaner checks in on site</b><span>Location-verified check-in.</span></li>
+        <li><time>11:25</time><b>Your checklist, room by room</b><span>Set it once; it follows every turnover.</span></li>
+        <li><time>13:10</time><b>Photos + restock notes</b><span>Timestamped evidence of every room.</span></li>
+        <li><time>15:00</time><b>Ready for the next guest</b><span>The report lands in your inbox. ${ph('guest-ready deadline policy')}</span></li>
+       </ol>`
+    : `<div class="tiles">
+        <div><h3>Auto-scheduled</h3><p>From Airbnb, VRBO or iCal.</p></div>
+        <div><h3>Your checklist</h3><p>Set once, used every time.</p></div>
+        <div><h3>Photo report</h3><p>Every room, timestamped.</p></div>
+        <div><h3>Restock notes</h3><p>Know what’s running low.</p></div>
+       </div>`;
+  const rows = ['1 bedroom','2 bedrooms','3 bedrooms','4 bedrooms','5+ bedrooms'];
+  const price = open
+    ? `<div class="rail"><h3>Turnover price by size</h3><p style="font-size:14px;margin:0">Per turnover, 2 bathrooms. Bathrooms adjust it.</p>
+        ${rows.map((r,i)=>`<div class="opt ${i===2?'on':''}"><span class="dot"></span><div><b>${r}</b><span>2 bathrooms</span></div><span class="pr">${en()}</span></div>`).join('')}
+        <button class="btn">Set up my rental</button>
+        <p class="small">Prices rendered from the pricing engine. ${ph('subscription terms in plain words')}</p></div>`
+    : `<div class="soft"><h3>Price depends on bedrooms and bathrooms.</h3><p>Two taps to see yours.</p><button class="btn">Get my turnover price</button></div>`;
+  return `<section>
+    ${note(st.hostproof==='timeline'
+      ? 'Turnover-day timeline (from Terreno’s hour-by-hour story + delivery trackers). Times illustrative. “Location-verified check-in” is the precise wording: GPS is only true for check-in (RESEARCH §3.10).'
+      : 'Feature tiles: faster to scan, but read like every competitor. Compare against the timeline.')}
+    <div class="split">
+      <div>
+        <span class="eyebrow">For vacation-rental hosts</span>
+        <h2>Turnovers that schedule themselves.</h2>
+        <p class="lead">For hosts in ${ph('town list')} who can’t be there between guests.</p>
+        ${proofHtml}
+      </div>
+      <div>
+        ${img(P.surfHouse,'Beach house with surfboard','',900,'height:220px;margin-bottom:18px')}
+        ${price}
+      </div>
+    </div>
+  </section>`;
+}
+
+function homeLane(st, compact, fid){
+  const open = st.price==='open';
+  if (compact) return `<section style="padding-top:0"><div class="band"><div><b>Cleaning your own home?</b><p>Standard or deep clean, priced online and booked in minutes.</p></div><button class="btn ghost" data-go="homes">Home cleaning</button></div></section>`;
+  const mv = st.movein==='hide' ? '' : `<button ${st.movein==='soon'?'disabled':''}><b>Moving in or out</b><small>${st.movein==='soon'?'Coming soon':'Empty-home clean'}</small></button>`;
+  const sit = st.homeentry==='sit' ? `
+    ${note('Problem-first entry from Japanese clinic sites (Machino: “こんな悩み、ありませんか？”). Visitors recognise their situation and route themselves to the right service.')}
+    <div class="sit">
+      <button><b>Keep it tidy</b><small>Standard clean</small></button>
+      <button><b>It’s been a while</b><small>Deep clean</small></button>
+      ${mv}
+      <button data-go="hosts"><b>I rent it out</b><small>Turnovers →</small></button>
+    </div>` : '';
+  const chart = `<div class="chart">
+      <div class="tr h"><span>What’s done</span><span>Standard</span><span>Deep</span></div>
+      <div class="tr"><span>Kitchen surfaces</span><span class="y">✓</span><span class="y">✓</span></div>
+      <div class="tr"><span>Bathrooms</span><span class="y">✓</span><span class="y">✓</span></div>
+      <div class="tr"><span>Floors &amp; dusting</span><span class="y">✓</span><span class="y">✓</span></div>
+      <div class="tr"><span>Baseboards</span><span class="n">–</span><span class="y">✓</span></div>
+      <div class="tr"><span>Inside appliances</span><span class="n">–</span><span class="y">✓</span></div>
+    </div>
+    <p style="font-size:13.5px;margin-top:10px">${ph('confirm rows against the real checklists')} · Not included: ${ph('e.g. outside windows, laundry')}</p>`;
+  const rows = [['Studio or 1 bed','1 bathroom'],['2 bedrooms','1–2 bathrooms'],['3 bedrooms','2 bathrooms'],['4+ bedrooms','3+ bathrooms']];
+  const price = open
+    ? `<div class="rail"><h3>Pick your home size</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span style="font-size:14px;color:var(--mut)">Starting prices</span><span class="seg"><button class="on" style="padding:5px 12px">Standard</button><button style="padding:5px 12px">Deep</button></span></div>
+        ${rows.map((r,i)=>`<div class="opt ${i===2?'on':''}"><span class="dot"></span><div><b>${r[0]}</b><span>${r[1]}</span></div><span class="pr">${en()}</span></div>`).join('')}
+        <button class="btn">Continue to booking</button>
+        <p class="small">Starting prices from the engine; the final price also uses sq ft &amp; pets.</p>
+        <div class="soft" style="margin-top:14px;padding:14px 16px;font-size:14px"><b style="color:var(--ink)">Change of plans?</b> ${ph('cancellation &amp; reschedule policy, one sentence')}</div></div>`
+    : `<div class="soft"><h3>Your price in about ${ph('30 s')}.</h3><p>Bedrooms, bathrooms, standard or deep.</p><button class="btn">Get my price</button></div>`;
+  return `<section>
+    ${note('Homeaglow pattern: plain “what’s done” chart on the left, selectable size rows with prices and one full-width button on the right. No struck-through “normal” prices or fake urgency.')}
+    <span class="eyebrow">For your own home</span>
+    <h2>A clean home, priced before you book.</h2>
+    ${sit}
+    <div class="split"><div>${chart}</div><div>${price}</div></div>
+  </section>`;
+}
+
+function wayCards(st, order, go){
+  const open = st.price==='open';
+  const c = {
+    homes:`<div class="way home">${img(P.house,'Florida home','',900)}<div class="cap"><span class="eyebrow" style="color:rgba(255,255,255,.7)">Your home</span><h3>Standard &amp; deep cleans</h3>
+      <ul class="tick"><li>Priced online, booked in minutes</li><li>Vetted local cleaner, your checklist</li><li>Photo report when done</li></ul>
+      ${open?`<p class="from">From ${en()} per clean</p>`:''}<a class="btn white" ${go?'data-go="homes"':''}>${go?'Home cleaning':'See my price'}</a></div></div>`,
+    hosts:`<div class="way rent">${img(P.surfHouse,'Beach rental house','',900)}<div class="cap"><span class="eyebrow" style="color:rgba(255,255,255,.7)">Rental hosts</span><h3>Automatic turnovers</h3>
+      <ul class="tick"><li>Airbnb, VRBO or iCal sync</li><li>Guest-ready photo report</li><li>Restock notes</li></ul>
+      ${open?`<p class="from">From ${en()} per turnover</p>`:''}<a class="btn white" ${go?'data-go="hosts"':''}>${go?'Rental turnovers':'See host pricing'}</a></div></div>`
+  };
+  return `<div class="ways">${order.map(k=>c[k]).join('')}</div>`;
+}
+
+function lanesEqual(st){
+  return `<section>
+    ${note('Truly equal: two cards with identical structure and weight (Hipcamp-style colour band). Each card carries only its own price story.')}
+    <div class="center"><span class="eyebrow">Two ways to book</span><h2>One clean, or every checkout.</h2></div>
+    ${wayCards(st, ['homes','hosts'], st.structure==='switch')}
+  </section>`;
+}
+
+function paths(st, order){
+  const t = order[0]==='hosts' && st.preset==='hosts' ? 'Built for hosts. Great for homes too.' : st.preset==='homes' ? 'Your home first. Rentals too.' : 'Pick your path.';
+  return `<section>
+    ${note('Switchboard: the homepage only routes. Each audience gets its own page (/hosts, /homes) that ads and search can target directly (Airbnb/Uber pattern). Cost: two extra pages to maintain.')}
+    <div class="center"><span class="eyebrow">Two ways to book</span><h2>${t}</h2></div>
+    ${wayCards(st, order, true)}
+  </section>`;
+}
+
+function how(){
+  return `<section style="padding-top:12px">
+    ${note('“Three Steps, Either Way” kept but rewritten verb-first; the “5-Star Reliability / GPS-tracked” claims are removed (RESEARCH §3.10). Hairlines, not cards.')}
+    <span class="eyebrow">How it works</span><h2>Three steps, either way.</h2>
+    <div class="steps">
+      <div><span class="num">1</span><h3>Tell us the place</h3><p>Bedrooms and bathrooms, or connect your listing calendar.</p></div>
+      <div><span class="num">2</span><h3>We clean to your checklist</h3><p>A vetted local cleaner, on the schedule you pick.</p></div>
+      <div><span class="num">3</span><h3>You get the report</h3><p>Timestamped photos and a completed checklist, automatically.</p></div>
+    </div>
+  </section>`;
+}
+
+function founder(st){
+  if (st.founder==='off') return '';
+  const full = st.founder==='full' ? `<p>${ph('2–3 sentences: why CleanNami started here, what “local” means, the team today')}</p><p>${ph('community link or local involvement, only if real')}</p>` : '';
+  return `<section style="padding-top:0">
+    ${note('Owner-as-brand: the most consistent small-business trust pattern across 12 countries (Casa Momo, Coquelicots, Borowski). Homeaglow-style soft panel: the one warm, personal moment.')}
+    <div class="founder">
+      <figure class="img"><img src="${P.founder(600)}" alt="Founder portrait" loading="lazy"><span class="stock">USE REAL FOUNDER PHOTO</span></figure>
+      <div>
+        <span class="eyebrow">From the founder</span>
+        <blockquote>“${ph('one sentence in the founder’s own words')}”</blockquote>
+        ${full}
+        <div class="sig">${ph('Founder name')}</div>
+        <p style="font-size:13px;margin-top:4px">Founder, CleanNami · ${ph('town')}</p>
+      </div>
+    </div>
+  </section>`;
+}
+
+function reviews(st){
+  const n = note('Only real, consented reviews with dates, linked to the live Google profile. FTC 16 CFR 465; no AggregateRating schema for self-hosted reviews (RESEARCH §1). Homeaglow/Maideasy list style.');
+  const summary = `<div><span class="eyebrow">Reviews</span><h2>What customers say on Google</h2>
+      <div class="rating"><span class="big">${ph('◻.◻')}</span><span class="star">★★★★★</span><span style="font-size:14px;color:var(--mut)">${ph('◻◻')} Google reviews</span></div>
+      <a class="btn ghost">Read all reviews on Google</a></div>`;
+  if (st.reviews==='link') return `<section class="center">${n}<span class="eyebrow">Reviews</span><h2>What customers say on Google</h2>
+      <div class="rating" style="justify-content:center"><span class="big">${ph('◻.◻')}</span><span class="star">★★★★★</span><span style="font-size:14px;color:var(--mut)">${ph('◻◻')} reviews</span></div><a class="btn ghost">Read them on Google</a></section>`;
+  const rev = (i, who) => `<div class="rev"><div class="who"><div class="av">${'ABC'[i]}${'DEF'[i]}</div><div><b>${ph('First name, initial')}</b><span>${who} · ${ph('town')}</span></div></div>
+      <p style="color:var(--ink);margin:0">${ph('Real review text, copied word for word from Google.')}</p><div class="src"><span class="star">★★★★★</span> Google · ${ph('date')}</div></div>`;
+  return `<section>${n}<div class="revs">${summary}<div>${rev(0,'Rental host')}${rev(1,'Homeowner')}${rev(2,'Homeowner')}</div></div></section>`;
+}
+
+function faq(st, focus){
+  const qs = [
+    ['Are there any hidden fees?','The price you see is what you pay. '+ph('list any add-ons, e.g. linens, pets')],
+    ['Do I need to be home?','No. Tell us how to get in when you book: lockbox, code or key.'],
+    ['Do you bring supplies?', ph('confirm')],
+    ['Will I get the same cleaner?', ph('policy')],
+    ['What if I need to cancel or reschedule?', ph('cancellation window + fee, in one sentence')],
+    ['Pets?','Yes. Tell us when you book; it’s part of the price.'],
+    ['How does calendar sync work?','Paste your Airbnb, VRBO or iCal link. Each new booking schedules a turnover after checkout.'],
+    ['Which areas do you serve?', towns.join(', ')+'. '+ph('confirm list')]
+  ];
+  const list = focus==='homes' ? qs.filter((_,i)=>i!==6) : focus==='hosts' ? qs.filter((_,i)=>i!==1) : qs;
+  return `<section>
+    ${note('Compact accordion of real objections (fixes the “massive FAQ white space”). Answers live in the server HTML, not fetched on open, so people, Google and AI crawlers all read them (DESIGN §1).')}
+    <div class="faqwrap faq">
+      <div><span class="eyebrow">FAQ</span><h2>Questions people ask first</h2><p>Something else? ${ph('contact route: text / email / phone if staffed')}</p></div>
+      <div>${list.map(([q,a],i)=>`<details ${i===0?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+    </div>
+  </section>`;
+}
+
+function area(){
+  const pics = [P.surfHouse,P.house,P.balcony,P.coastalBed,P.bed2];
+  return `<section style="padding-top:0">
+    ${note('Blueground city cards → service-area towns (swipe row on phones). Each can link to a town page later, which helps local search. Info table must match the Google Business Profile exactly (NAP consistency).')}
+    <div class="areawrap">
+      <div><span class="eyebrow">Where we clean</span><h2>Local to the Volusia coast</h2><p>${ph('confirm the service area')}</p></div>
+    </div>
+    <div class="towns">${towns.map((t,i)=>`<div class="town">${img(pics[i],'','',500)}<b>${t}</b></div>`).join('')}</div>
+    <table class="info"><tbody>
+      <tr><th>Booking</th><td>Online, 24/7</td></tr>
+      <tr><th>Cleaning hours</th><td>${ph('days &amp; hours')}</td></tr>
+      <tr><th>Phone</th><td>${ph('only if staffed')}</td></tr>
+      <tr><th>Email</th><td>${ph('support address')}</td></tr>
+    </tbody></table>
+  </section>`;
+}
+
+function finalCta(st, lane){
+  const t = lane==='hosts' ? 'Your next turnover, already scheduled.' : lane==='homes' ? 'See your price before you book.' : 'See your price before you book.';
+  return `<section class="final">
+    <h2>${t}</h2><p>No call, no obligation.</p>
+    <div class="btns">
+      ${lane!=='homes'?`<a class="btn ${lane==='equal'?'ghost':''}">Set up my rental</a>`:''}
+      ${lane!=='hosts'?`<a class="btn">See my price</a>`:''}
+    </div>
+  </section>`.replace(/<a class="btn ghost">Set up my rental<\/a>\s*<a class="btn">See my price<\/a>/,'<a class="btn">See my price</a><a class="btn ghost">I rent my place out</a>');
+}
+
+function footer(){
+  return `<footer class="ft">
+    <div class="brand"><span class="badge"><img src="brand/logo-badge-white.png" alt="CleanNami logo"></span><span class="logo"><span><b>Clean</b>Nami</span></span></div>
+    <nav><a>Home cleaning</a><a>Rental turnovers</a><a>How it works</a><a>FAQ</a><a>Become a cleaner</a><a>Privacy</a><a>Terms</a><a>Cleaner sign-in</a></nav>
+    <div>${ph('legal name, address as on Google profile')}<br>© CleanNami</div>
+  </footer>`;
+}
+
+function sticky(st, lane){
+  if (st.sticky!=='on') return '';
+  const label = lane==='hosts' ? 'Get my turnover price' : 'See my price';
+  return `<div class="sticky"><a class="btn">${label}</a><a class="btn call" title="Call">☎</a></div>`;
+}
+
+/* ================= pages ================= */
+function homePage(st, fid){
+  const p = st.preset, f = p==='equal'?'equal':p;
+  const s = [header(st), hero(st, fid, f), facts()];
+  if (st.structure==='switch'){
+    s.push(proof(st, f), paths(st, p==='homes'?['homes','hosts']:['hosts','homes']));
+  } else if (p==='hosts'){
+    s.push(proof(st,'hosts'), hostLane(st,false), homeLane(st,true,fid));
+  } else if (p==='homes'){
+    s.push(proof(st,'homes'), homeLane(st,false,fid), hostLane(st,true));
+  } else {
+    s.push(lanesEqual(st), proof(st,'equal'));
+  }
+  s.push(how(), founder(st), reviews(st), faq(st, f), area(), finalCta(st, f), footer());
+  if (st.view!=='desktop') s.push(sticky(st, p));
+  return s.join('');
+}
+function lanePage(st, fid, lane){
+  const s = [header(st), hero(st, fid, lane), facts(), proof(st, lane),
+    lane==='hosts'?hostLane(st,false):homeLane(st,false,fid),
+    how(), founder(st), reviews(st), faq(st, lane), area(),
+    lane==='hosts'?homeLane(st,true,fid):hostLane(st,true),
+    finalCta(st, lane), footer()];
+  if (st.view!=='desktop') s.push(sticky(st, lane));
+  return s.join('');
+}
+
+/* ================= render ================= */
+const LABEL = {hosts:'Hosts first', homes:'Homeowners first', equal:'Truly equal'};
+function frameHTML(st, fid, label){
+  const page = st.structure==='switch' ? st.page : 'home';
+  const body = page==='home' ? homePage(st,fid) : lanePage(st,fid,page);
+  const cls = st.view==='desktop' ? 'd' : 'm';
+  const url = 'cleannami.com/' + (page==='home'?'':page);
+  return `<div class="fwrap"><div class="flabel">${label}</div><div class="url">${url}</div>
+    <div class="frame ${cls} ${st.notes==='on'?'shownotes':''}" data-pal="${st.pal}" data-fid="${fid}"><div class="w">${body}</div></div></div>`;
+}
+function render(){
+  const out = document.getElementById('frames');
+  if (S.view==='compare'){
+    out.innerHTML = ['hosts','homes','equal'].map(p => frameHTML(Object.assign({},S,{preset:p,view:'mobile'}), 'c'+p, LABEL[p])).join('');
+  } else {
+    const lbl = `${LABEL[S.preset]} · ${S.structure==='switch'?'switchboard':'all on homepage'} · price ${S.price} · palette ${S.pal}`;
+    out.innerHTML = frameHTML(S, 'main', lbl);
+  }
+  document.querySelectorAll('.tseg[data-k]').forEach(seg=>{
+    const k = seg.dataset.k;
+    seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(S[k]===b.dataset.v)));
+  });
+  document.getElementById('pagegrp').style.display = S.structure==='switch' ? '' : 'none';
+  try{ history.replaceState(null,'','#'+new URLSearchParams(S).toString()); }catch(e){}
+}
+
+/* ================= events ================= */
+document.getElementById('bar').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  if (b.id==='moreBtn'){ const m=document.getElementById('more'); m.classList.toggle('open'); b.setAttribute('aria-expanded', m.classList.contains('open')); return; }
+  const seg = b.closest('.tseg[data-k]'); if(!seg) return;
+  S[seg.dataset.k] = b.dataset.v;
+  if (seg.dataset.k==='structure' && S.structure==='all') S.page='home';
+  render();
+});
+const frames = document.getElementById('frames');
+frames.addEventListener('click', e=>{
+  const o = e.target.closest('.opt');
+  if (o){ o.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on', x===o)); return; }
+  const sg = e.target.closest('.rail .seg button');
+  if (sg){ sg.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===sg)); return; }
+  const t = e.target.closest('[data-tab],[data-go]'); if(!t) return;
+  if (t.dataset.tab){ const [fid,v]=t.dataset.tab.split(':'); local.tab[fid]=v; render(); return; }
+  if (t.dataset.go){
+    if (S.view==='compare') return;
+    if (S.structure==='switch'){ S.page=t.dataset.go; render(); window.scrollTo(0,0); }
+    else if (S.preset==='equal'){ local.tab.main=t.dataset.go; render(); window.scrollTo(0,0); }
+  }
+});
+frames.addEventListener('change', e=>{
+  const s = e.target;
+  if (s.dataset.beds){ local.beds[s.dataset.beds]=s.value; render(); }
+  else if (s.dataset.ct){ local.ct[s.dataset.ct]=s.value; render(); }
+});
+render();
+</script>
+</body>
+</html>
